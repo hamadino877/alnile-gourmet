@@ -29,13 +29,24 @@
   font-family: 'Cairo', sans-serif;
 }
 
-html, body {
+html {
   background: var(--ink);
   color: var(--t1);
   direction: rtl;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  overscroll-behavior: none;
+  overflow-x: hidden;
+  height: 100%;
+}
+body {
+  background: var(--ink);
+  color: var(--t1);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
+  min-height: 100dvh;
+  -webkit-overflow-scrolling: touch;
 }
 
 ::-webkit-scrollbar { width: 0; height: 0; }
@@ -46,8 +57,8 @@ a { text-decoration: none; }
 
 /* SHELL */
 #root { all: unset; display: block; }
-.shell { max-width: var(--maxw); margin: 0 auto; min-height: 100dvh; background: var(--d1); position: relative; overflow: hidden; }
-.scr { min-height: 100dvh; padding-bottom: calc(var(--nav) + 16px); overflow-y: auto; overscroll-behavior: contain; }
+.shell { max-width: var(--maxw); margin: 0 auto; min-height: 100vh; min-height: 100dvh; background: var(--d1); position: relative; overflow-x: hidden; }
+.scr { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav) + 16px); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: auto; overscroll-behavior-x: none; }
 
 /* BOTTOM NAV */
 .bnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--maxw); height: var(--nav); background: rgba(10,10,10,.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--bdl); display: flex; align-items: center; justify-content: space-around; z-index: 100; padding: 0 4px; }
